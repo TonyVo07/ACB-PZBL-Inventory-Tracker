@@ -13,4 +13,34 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils.exceptions import InvalidFileException
 
+COLORS = {
+    "red": "F4CCCC",
+    "yellow": "FFF2CC",
+    "green": "D9EAD3",
+}
+PRODUCT_HEADERS = (
+    "productname",
+    "itemname",
+    "product",
+    "item",
+    "name",
+    "sku",
+    "productsku",
+    "description",
+)
+STOCK_HEADERS = (
+    "currentstock",
+    "stockquantity",
+    "quantityonhand",
+    "unitsinstock",
+    "stocklevel",
+    "availablequantity",
+    "quantity",
+    "stock",
+    "qty",
+    "onhand",
+    "inventory",
+    "available",
+    "count",
+
 
