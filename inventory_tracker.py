@@ -42,5 +42,22 @@ STOCK_HEADERS = (
     "inventory",
     "available",
     "count",
+    
+@dataclass(frozen=True)
+class InventoryItem:
+    product: str
+    quantity: float
+    status: str
+    color: str
+
+
+def get_stock_status(quantity: float) -> Tuple[str, str]:
+    """Return a display status and its fill color for a stock quantity."""
+    if quantity <= 0:
+        return "Out of Stock", COLORS["red"]
+    if quantity < 5:
+        return "Low Stock", COLORS["yellow"]
+    return "In Stock", COLORS["green"]
+
 
 
