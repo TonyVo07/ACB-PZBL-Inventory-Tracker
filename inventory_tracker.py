@@ -58,6 +58,37 @@ def get_stock_status(quantity: float) -> Tuple[str, str]:
     if quantity < 5:
         return "Low Stock", COLORS["yellow"]
     return "In Stock", COLORS["green"]
+    def normalize_header(value: object) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(value).strip().lower())
+
+
+def find_columns(worksheet) -> Tuple[int, int, int]:
+    """Find the header row and product/quantity columns in a worksheet."""
+    for row_number in range(1, min(worksheet.max_row, 1000) + 1):
+        headers = {
+            normalize_header(cell.value): cell.column
+            for cell in worksheet[row_number]
+            if cell.value is not None
+        }
+        product_column = next(
+            (headers[name] for name in PRODUCT_HEADERS if name in headers), None
+        )
+        stock_column = next(
+            (headers[name] for name in STOCK_HEADERS if name in headers), None
+        )
+        if product_column is not None and stock_column is not None:
+            return row_number, product_column, stock_column
+
+    raise ValueError(
+        "Could not find product and stock columns. Add headers such as "
+        "'Product Name' and 'Stock' (or 'Quantity') to the first 1000 rows."
+    )
+
+
+def format_quantity(quantity: float) -> str:
+    return str(int(quantity)) if quantity.is_integer() else str(quantity)
+
+
 
 
 
